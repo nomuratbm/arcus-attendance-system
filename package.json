@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3001",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 3001",
     "lint": "eslint",
     "test": "node --conditions=react-server --experimental-strip-types --test src/store/merge-events.test.ts src/lib/auth/roles.test.ts src/lib/student-registration.test.ts src/lib/student-validation.test.ts src/lib/student-id-sync.test.ts"
   },
