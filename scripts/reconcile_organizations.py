@@ -19,7 +19,7 @@ For every arcus-shape organization:
    - Multiple apex matches (ambiguous): skipped and reported for manual
      resolution.
    - No match (promote): in-place UpdateItem setting name,
-     is_higher_council, signatories and removing the legacy attributes
+     skip_dean, skip_post_eval, signatories and removing the legacy attributes
      (patch, never PutItem, so concurrent apex writes are safe). The
      promoted uuid is appended to needs_desks.csv for a human to assign
      adviser/dean in the apex admin.
@@ -409,11 +409,15 @@ def promote_organization(
             if candidate in probe.get("Item", {}):
                 remove_attrs.append(candidate)
 
-        expression = "SET #name = :name, is_higher_council = :hc, signatories = :sig"
+        expression = (
+            "SET #name = :name, skip_dean = :skipDean, "
+            "skip_post_eval = :skipPostEval, signatories = :sig"
+        )
         names = {"#name": "name"}
         values: dict[str, Any] = {
             ":name": {"S": plan["arcus_name"]},
-            ":hc": {"BOOL": False},
+            ":skipDean": {"BOOL": False},
+            ":skipPostEval": {"BOOL": False},
             ":sig": {"L": []},
         }
         if remove_attrs:

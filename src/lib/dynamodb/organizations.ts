@@ -14,8 +14,8 @@ import {
 
 /**
  * Organizations are owned by the mapua-apex backend: one item per org at
- * PK = SK = ORGANIZATION#<uuid> carrying `name` (plus `signatories` and
- * `is_higher_council`, which this app does not read). The former arcus-shaped
+ * PK = SK = ORGANIZATION#<uuid> carrying `name` (plus `signatories`,
+ * `skip_dean`, and `skip_post_eval`, which this app does not read). The former arcus-shaped
  * registry (org_name / normalized_org_name / GSI4) is deprecated — orgs are
  * created and edited in the apex admin, never here. This module is read-only.
  */
