@@ -96,12 +96,14 @@ function findChoice(choices: Choice[], value: string): Choice | null {
 function CatalogSelect({
   choices,
   disabled,
+  id,
   onChange,
   placeholder,
   value,
 }: {
   choices: Choice[];
   disabled?: boolean;
+  id?: string;
   onChange: (value: string) => void;
   placeholder: string;
   value: string;
@@ -109,6 +111,7 @@ function CatalogSelect({
   return (
     <Select
       disabled={disabled}
+      id={id}
       isItemEqualToValue={(item, current) => item.value === current?.value}
       items={choices}
       onValueChange={(item) => onChange(item?.value ?? "")}
@@ -329,9 +332,10 @@ export function StudentDetailsForm() {
           <Fieldset className="contents" disabled={submitting}>
           <CardPanel className="flex flex-col gap-4">
             <Field className="w-full" name="firstName">
-              <FieldLabel>First Name</FieldLabel>
+              <FieldLabel htmlFor="student-first-name">First Name</FieldLabel>
               <Input
                 autoComplete="given-name"
+                id="student-first-name"
                 maxLength={FIRST_NAME_MAX}
                 minLength={FIRST_NAME_MIN}
                 name="firstName"
@@ -350,9 +354,10 @@ export function StudentDetailsForm() {
             </Field>
 
             <Field className="w-full" name="lastName">
-              <FieldLabel>Last Name</FieldLabel>
+              <FieldLabel htmlFor="student-last-name">Last Name</FieldLabel>
               <Input
                 autoComplete="family-name"
+                id="student-last-name"
                 maxLength={LAST_NAME_MAX}
                 minLength={LAST_NAME_MIN}
                 name="lastName"
@@ -371,9 +376,10 @@ export function StudentDetailsForm() {
             </Field>
 
             <Field className="w-full" name="studentNumber">
-              <FieldLabel>Student Number</FieldLabel>
+              <FieldLabel htmlFor="student-number">Student Number</FieldLabel>
               <Input
                 autoComplete="off"
+                id="student-number"
                 inputMode="numeric"
                 maxLength={MAX_STUDENT_NUMBER_LENGTH}
                 minLength={MAX_STUDENT_NUMBER_LENGTH}
@@ -398,9 +404,10 @@ export function StudentDetailsForm() {
             </Field>
 
             <Field className="w-full">
-              <FieldLabel>Department</FieldLabel>
+              <FieldLabel htmlFor="student-department">Department</FieldLabel>
               <Select
                 disabled={submitting}
+                id="student-department"
                 isItemEqualToValue={(item, current) => item.value === current?.value}
                 items={departmentChoices}
                 onValueChange={(item) => {
@@ -447,13 +454,14 @@ export function StudentDetailsForm() {
             </Field>
 
             <Field className="w-full">
-              <FieldLabel>Program</FieldLabel>
+              <FieldLabel htmlFor="student-program">Program</FieldLabel>
               <CatalogSelect
                 choices={getDepartmentPrograms(department).map((item) => ({
                   label: programLabel(item),
                   value: item.code,
                 }))}
                 disabled={submitting || !department}
+                id="student-program"
                 onChange={(value) => {
                   useStudentFormStore.getState().setFormData({ program: value });
                 }}
@@ -463,13 +471,14 @@ export function StudentDetailsForm() {
             </Field>
 
             <Field className="w-full">
-              <FieldLabel>Year Level</FieldLabel>
+              <FieldLabel htmlFor="student-year-level">Year Level</FieldLabel>
               <CatalogSelect
                 choices={getYearLevelOptions(department).map((year) => ({
                   label: year,
                   value: year,
                 }))}
                 disabled={submitting}
+                id="student-year-level"
                 onChange={(value) => {
                   useStudentFormStore.getState().setFormData({ yearLevel: value });
                 }}
