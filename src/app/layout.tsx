@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { AppFooter } from "@/components/AppHeader";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -35,10 +36,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} min-h-dvh overflow-x-clip antialiased`}
     >
       <body 
-        className="flex min-h-dvh w-full min-w-0 flex-col overflow-x-clip bg-page font-sans text-foreground"
+        className="flex min-h-dvh w-full min-w-0 flex-col overflow-x-clip bg-page pb-12 font-sans text-foreground"
         suppressHydrationWarning
       >
         {children}
+        <AppFooter />
       </body>
     </html>
   );

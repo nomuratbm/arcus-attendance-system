@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { AppNav } from "@/components/AppNav";
 
-const BUG_REPORT_EMAIL = "awsstudentbuildergrouparcus@gmail.com";
+const BUG_REPORT_EMAIL = "mapuaapex@gmail.com";
 
 type AppHeaderProps = {
   subtitle: string;
@@ -12,7 +12,6 @@ export function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh w-full min-w-0 flex-1 flex-col overflow-x-clip bg-page text-foreground transition-colors duration-150">
       {children}
-      <AppFooter />
     </div>
   );
 }
@@ -45,18 +44,19 @@ export function AppHeader({ subtitle, children }: AppHeaderProps) {
   );
 }
 
-function AppFooter() {
+export function AppFooter() {
   return (
-    <footer className="mt-auto border-t bg-card">
-      <div className="mx-auto flex w-full max-w-5xl px-4 py-3 text-xs text-muted-foreground sm:justify-end sm:px-6">
+    <footer className="fixed inset-x-0 bottom-0 z-30 border-t bg-card">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-center px-4 py-3 text-xs text-muted-foreground sm:px-6">
         <p>
-          Bug reports:{" "}
+          Email{" "}
           <a
-            className="underline underline-offset-2 hover:text-foreground"
+            className="font-medium underline underline-offset-2 hover:text-foreground"
             href={`mailto:${BUG_REPORT_EMAIL}`}
           >
             {BUG_REPORT_EMAIL}
-          </a>
+          </a>{" "}
+          for bug reports
         </p>
       </div>
     </footer>
